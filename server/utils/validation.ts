@@ -16,10 +16,9 @@ export function validateOwnerRepo(owner: any, repo: any) {
 }
 
 export function validateBranch(branch: any) {
-  // if (!branch || typeof branch !== 'string' || !VALID_BRANCH_RE.test(branch)) {
-  //   throw createError({ statusCode: 400, message: 'Invalid branch name format' })
-  // }
-  return true
+  if (!branch || typeof branch !== 'string' || !VALID_BRANCH_RE.test(branch)) {
+    throw createError({ statusCode: 400, message: 'Invalid branch name format' })
+  }
 }
 
 export function validateSha(sha: any) {
@@ -31,5 +30,13 @@ export function validateSha(sha: any) {
 export function validateUid(uid: any) {
   if (!uid || typeof uid !== 'string' || !VALID_UID_RE.test(uid)) {
     throw createError({ statusCode: 400, message: 'Invalid deployment UID format' })
+  }
+}
+
+const VALID_WORKFLOW_RE = /^[a-zA-Z0-9_.-]+\.ya?ml$/
+
+export function validateWorkflowFile(workflow: any) {
+  if (workflow && (typeof workflow !== 'string' || !VALID_WORKFLOW_RE.test(workflow))) {
+    throw createError({ statusCode: 400, message: 'Invalid workflow file format. Must be a .yml or .yaml filename.' })
   }
 }
